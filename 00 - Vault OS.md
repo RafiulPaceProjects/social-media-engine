@@ -1,5 +1,8 @@
 # Social Media Engine — Vault Operating System
 
+**Git:** `git init` ✓ — Initial commit: 30 files, 4,150 lines
+**Skills:** 6 Hermes skills (`~/.hermes/skills/haider-content-engine/`)
+
 This vault is the **source of truth** for the Haider Insurance Content Engine project.
 Every agent reads from here first. Every decision lives here.
 
@@ -8,85 +11,139 @@ Every agent reads from here first. Every decision lives here.
 ## Vault Map
 
 ```
-Social Media Engine/
-├── 00 - Vault OS.md            ← You are here
-├── 01 - Onboarding.md          ← New agent/developer onboarding
+Social Media Engine/                    ← Git repo (git init ✓)
+├── .gitignore                          ← Git ignore rules
 │
-├── _agents/                    ← Team specifications (6 agents)
-│   ├── 00 - Agent Team.md      ← Full roster + interaction map
-│   ├── Infrastructure Agent.md ← Platform setup (n8n, Airtable)
-│   ├── Research Agent.md       ← Workflow 1: Daily research
-│   ├── Content Agent.md        ← Workflow 2: Content generation
-│   ├── Telegram Agent.md       ← Workflow 3: User interface
-│   ├── Visual Agent.md         ← Canva MCP integration
-│   └── PM Agent.md             ← Coordination + QA
+├── 00 - Vault OS.md                    ← You are here
+├── 01 - Onboarding.md                  ← New agent/developer onboarding
 │
-├── _architecture/              ← Technical foundation
-│   ├── System Design.md        ← Full architecture (n8n + Canva MCP)
-│   ├── Data Model.md           ← Airtable schema (5 tables)
-│   └── Prompt Library.md       ← All 6 LLM prompts
+├── _agents/                            ← Team specifications (6 agents)
+│   ├── 00 - Agent Team.md
+│   ├── Infrastructure Agent.md
+│   ├── Research Agent.md
+│   ├── Content Agent.md
+│   ├── Telegram Agent.md
+│   ├── Visual Agent.md
+│   └── PM Agent.md
 │
-├── _maps/                      ← Visual references
-│   ├── Architecture Map.md     ← Data flow diagrams
-│   └── Agent Map.md            ← Agent boundaries + communication
+├── _architecture/                      ← Technical foundation
+│   ├── System Design.md
+│   ├── Data Model.md
+│   └── Prompt Library.md
 │
-├── _build/                     ← Execution tracking
-│   ├── Build Plan.md           ← Phase-by-phase plan
-│   ├── Needs-Goals-Tasks n8n Plan.md  ← Current build plan
-│   ├── Session Log.md          ← What's been done
-│   └── Decisions Log.md        ← Architectural choices
+├── _infra/                             ← Infrastructure-as-code
+│   ├── README.md
+│   ├── docker-compose.yml              ← n8n + services
+│   ├── .env.example                    ← Environment template
+│   └── scripts/
+│       ├── setup.sh                    ← One-command setup
+│       └── health-check.sh             ← Service health verification
 │
-├── _sources/                   ← Research inputs
-│   ├── RSS Feeds.md            ← 8 insurance news feeds
-│   └── Consultant Sites.md     ← 9 consultant scraping targets
+├── _maps/                              ← Visual references
+│   ├── Architecture Map.md
+│   └── Agent Map.md
 │
-├── _settings/                  ← Live configuration
-│   └── CRM Connections.md      ← API keys, endpoints, credentials
+├── _build/                             ← Execution tracking
+│   ├── Build Plan.md
+│   ├── Needs-Goals-Tasks n8n Plan.md
+│   ├── Session Log.md
+│   └── Decisions Log.md
 │
-├── _workflows/                 ← n8n workflow exports (git-tracked)
-│   └── README.md               ← Import/export instructions
+├── _sources/                           ← Research inputs
+│   ├── RSS Feeds.md (8 feeds)
+│   └── Consultant Sites.md (9 sites)
 │
-└── _qa/                        ← Quality assurance
-    └── Test Cases.md           ← 20+ test scenarios
+├── _settings/                          ← Live configuration
+│   └── CRM Connections.md
+│
+├── _workflows/                         ← n8n exports (git-tracked)
+│   └── README.md
+│
+└── _qa/                                ← Quality assurance
+    └── Test Cases.md
+```
+
+---
+
+## Quick Start
+
+```bash
+# 1. Navigate to project
+cd "/Users/rafiul/Documents/Social Media Engine"
+
+# 2. Set up environment
+cp _infra/.env.example .env
+# Edit .env with your API keys
+
+# 3. Start services
+cd _infra && docker compose up -d
+
+# 4. Health check
+./_infra/scripts/health-check.sh
+
+# 5. Open n8n
+open http://localhost:5678
 ```
 
 ---
 
 ## Hermes Skills
 
-These skills teach any Hermes agent how to work on this project following best practices:
-
-| Skill | Phase | Purpose |
+| Skill | Phase | Command |
 |---|---|---|
-| `haider-engine` | All | Umbrella — load this first |
-| `haider-engine-plan` | Plan | How to plan features, assess impact, write plans |
-| `haider-engine-implement` | Build | How to build n8n workflows, OpenRouter calls, Airtable patterns |
-| `haider-engine-review` | Review | Code review with git-appraise, review checklists |
-| `haider-engine-test` | Test | Workflow tests, integration tests, content quality tests |
-| `haider-engine-deploy` | Deploy | Merge to main, activate workflows, health checks, rollback |
-
-**To load a skill:** `skill_view(name='haider-engine-plan')`
+| `haider-engine` | Umbrella | `skill_view("haider-engine")` |
+| `haider-engine-plan` | Plan | `skill_view("haider-engine-plan")` |
+| `haider-engine-implement` | Build | `skill_view("haider-engine-implement")` |
+| `haider-engine-review` | Review | `skill_view("haider-engine-review")` |
+| `haider-engine-test` | Test | `skill_view("haider-engine-test")` |
+| `haider-engine-deploy` | Deploy | `skill_view("haider-engine-deploy")` |
 
 ---
 
-## Project Quick Reference
+## Git Workflow
 
-| Field | Value |
-|---|---|
-| **Project** | Haider Insurance Content Engine |
-| **Stack** | n8n + Airtable + OpenRouter + Telegram + Canva MCP |
-| **Team** | 5 specialist agents + 1 PM agent |
-| **Skills** | 6 Hermes skills covering full SDLC |
-| **Status** | 🟡 Architecture complete. Awaiting API keys → Build phase. |
+```bash
+# Branch naming
+git checkout -b feature/<agent>-<description>
+git checkout -b fix/<agent>-<description>
+
+# Commit
+git add -A
+git commit -m "type(scope): description"
+
+# Review (with git-appraise)
+git appraise request
+git appraise show
+git appraise accept
+
+# Merge
+git checkout main
+git merge feature/...
+git push origin main
+```
 
 ---
 
-## Key Rules for All Agents
+## Status: Ready to Build
 
-1. **Read before acting.** Start every task by reading this doc + your agent spec.
-2. **Vault is truth.** Document everything here.
-3. **Load the skill.** Before each phase, `skill_view` the relevant skill.
-4. **Prompts are sacred.** All LLM prompts live in [[Prompt Library]].
-5. **Handoffs go through Airtable.** No direct agent-to-agent dependencies.
-6. **Review with git-appraise.** Every change reviewed before merge.
-7. **Test before deploy.** All gates must pass before production.
+```
+✅ Git repo initialized (30 files, commit 780a76b)
+✅ Docker compose ready (n8n + services)
+✅ Health check script ready
+✅ Setup script ready
+✅ 6 agent specs complete
+✅ 6 Hermes skills created
+✅ 6 LLM prompts written
+✅ 8 RSS sources + 9 consultant sites documented
+✅ 46 build tasks with acceptance criteria
+
+⬜ OpenRouter API key (user)
+⬜ Telegram Bot Token (user)
+⬜ Create .env with credentials
+⬜ docker compose up
+⬜ Build Workflow 1 (Research Agent)
+⬜ Build Workflow 3 (Telegram Agent)
+⬜ Build Workflow 2 (Content Agent)
+⬜ Configure Canva MCP (Visual Agent)
+⬜ Integration test (PM Agent)
+```
