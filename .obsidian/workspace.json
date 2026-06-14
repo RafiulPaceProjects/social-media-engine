@@ -1,0 +1,245 @@
+{
+  "main": {
+    "id": "c012399252a48433",
+    "type": "split",
+    "children": [
+      {
+        "id": "69ed7ca78b0d0bb4",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "6352ef61a15119b9",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "00 - Vault OS.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "00 - Vault OS"
+            }
+          }
+        ]
+      },
+      {
+        "id": "cf95ad0e6b3bdedf",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "a9dda2bd4877bd67",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "_infra/README.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "README"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "04b0f4bb474b0a0e",
+    "type": "split",
+    "children": [
+      {
+        "id": "821ffcdc98da604b",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "8929a722b6142b3f",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "e233c931949f6748",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "300d03f89fd9931c",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "396b389d89018023",
+    "type": "split",
+    "children": [
+      {
+        "id": "69aba09be5ee1935",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "8f0cbe73455efeb3",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "00 - Vault OS.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks for 00 - Vault OS"
+            }
+          },
+          {
+            "id": "9c0c6da4bf057001",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "00 - Vault OS.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links from 00 - Vault OS"
+            }
+          },
+          {
+            "id": "995e6606f8722c4b",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "faab9de30c90e5a4",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "4ec78c336e209f23",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "00 - Vault OS.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline of 00 - Vault OS"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "6352ef61a15119b9",
+  "lastOpenFiles": [
+    "prompts/README.md",
+    "prompts",
+    "scripts/setup.sh",
+    "scripts/health-check.sh",
+    "scripts",
+    "agents/visual/output",
+    "agents/visual/README.md",
+    "agents/telegram/output",
+    "agents/telegram/README.md",
+    "agents/research/output",
+    "agents/research/README.md",
+    "agents/infra/output",
+    "agents/infra/README.md",
+    "agents/content/output",
+    "agents/content/README.md",
+    "agents/visual",
+    "Welcome.md",
+    "_infra/README.md",
+    "_qa/Test Cases.md",
+    "_workflows/README.md",
+    "_settings/CRM Connections.md",
+    "_sources/RSS Feeds.md",
+    "_sources/Consultant Sites.md",
+    "_build/Session Log.md",
+    "_build/Needs-Goals-Tasks n8n Plan.md",
+    "_build/Needs-Goals-Tasks Plan.md",
+    "_build/Decisions Log.md",
+    "_build/Build Plan.md",
+    "_maps/Architecture Map.md",
+    "_maps/Agent Map.md",
+    "_architecture/System Design.md",
+    "_architecture/Prompt Library.md",
+    "_architecture/Data Model.md",
+    "_agents/Visual Agent.md",
+    "_agents/Telegram Agent.md",
+    "_agents/Research Agent.md"
+  ]
+}

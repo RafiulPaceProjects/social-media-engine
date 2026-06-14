@@ -1,33 +1,51 @@
 # Welcome to the Haider Content Engine
 
-This is the knowledge base for building an automated insurance content engine for **Haider Insurance Group** (NYC, P&C + LAH).
+**One repo. Everything you need to build, run, and document this project.**
 
-## Start Here
-
-→ [[00 - Vault OS]] — Project bible and table of contents
-→ [[01 - Onboarding]] — New agent/developer quick start
-
-## What This Vault Contains
-
-- **6 agent specs** — Infrastructure, Research, Content, Telegram, Visual, PM
-- **Full architecture** — n8n + Airtable + OpenRouter + Telegram + Canva MCP
-- **6 LLM prompts** — Trend analysis, article writing, 3 social platforms, edit regeneration
-- **Docker setup** — One command to start n8n
-- **46 build tasks** — With acceptance criteria and dependencies
-- **6 Hermes skills** — Plan → Implement → Review → Test → Deploy
-
-## Quick Links
-
-| What | Where |
-|---|---|
-| Architecture overview | [[System Design]] |
-| Airtable schema | [[Data Model]] |
-| All LLM prompts | [[Prompt Library]] |
-| Build plan | [[Needs-Goals-Tasks n8n Plan]] |
-| Agent team | [[00 - Agent Team]] |
-| Docker setup | `_infra/` |
-| Research sources | [[RSS Feeds]], [[Consultant Sites]] |
+📖 [[00 - Vault OS]] — Project bible
+🚀 [[01 - Onboarding]] — New agent/dev quick start
 
 ---
 
-**Status:** Architecture complete. Awaiting API keys → Build phase.
+## What's Here
+
+| Directory | Purpose |
+|---|---|
+| `_architecture/` | System design, data model, all LLM prompts |
+| `_agents/` | 6 agent specifications (Infra → Research → Content → Telegram → Visual → PM) |
+| `_build/` | Build plans, session logs, decisions |
+| `_maps/` | Architecture diagrams, agent maps |
+| `_sources/` | RSS feeds (8), consultant sites (9) |
+| `_qa/` | Test cases (44+ checks) |
+| `_settings/` | API keys, credentials, endpoints |
+| `_workflows/` | n8n workflow exports (git-tracked) |
+| `agents/` | Agent workspaces (where agents work) |
+| `scripts/` | `setup.sh`, `health-check.sh` |
+| `prompts/` | Runtime prompt copies |
+| `.hermes/` | Hermes agent project config |
+
+## Quick Start
+
+```bash
+cp .env.example .env          # Add API keys
+docker compose up -d          # Start n8n
+./scripts/health-check.sh     # Verify everything
+open http://localhost:5678    # Open n8n
+```
+
+## Links
+
+| What | Where |
+|---|---|
+| Architecture | [[System Design]] |
+| Airtable schema | [[Data Model]] |
+| LLM prompts | [[Prompt Library]] |
+| Build plan | [[Needs-Goals-Tasks n8n Plan]] |
+| Agent team | [[00 - Agent Team]] |
+| Research sources | [[RSS Feeds]], [[Consultant Sites]] |
+| Test cases | [[Test Cases]] |
+
+---
+
+**Repo:** `https://github.com/RafiulPaceProjects/social-media-engine`
+**Status:** 🟡 Architecture complete. Awaiting API keys.

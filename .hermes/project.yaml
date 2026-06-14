@@ -1,0 +1,55 @@
+# Hermes Project Configuration
+# Haider Content Engine
+# Repo: https://github.com/RafiulPaceProjects/social-media-engine
+
+project:
+  name: social-media-engine
+  display_name: "Haider Insurance Content Engine"
+  
+  knowledge_base:
+    vault_path: /Users/rafiul/Documents/Social Media Engine/Social Media
+    key_docs:
+      - Welcome.md
+      - 00 - Vault OS.md
+      - _architecture/System Design.md
+      - _architecture/Data Model.md
+      - _architecture/Prompt Library.md
+      - _build/Needs-Goals-Tasks n8n Plan.md
+
+  skills:
+    - haider-engine
+    - haider-engine-plan
+    - haider-engine-implement
+    - haider-engine-review
+    - haider-engine-test
+    - haider-engine-deploy
+
+  agents:
+    - name: infra
+      spec: _agents/Infrastructure Agent.md
+      workspace: agents/infra/
+    - name: research
+      spec: _agents/Research Agent.md
+      workspace: agents/research/
+    - name: content
+      spec: _agents/Content Agent.md
+      workspace: agents/content/
+    - name: telegram
+      spec: _agents/Telegram Agent.md
+      workspace: agents/telegram/
+    - name: visual
+      spec: _agents/Visual Agent.md
+      workspace: agents/visual/
+
+  tools:
+    workflow_engine: n8n
+    database: airtable
+    llm: openrouter
+    ui: telegram
+    design: canva-mcp
+
+  environment:
+    docker_compose: docker-compose.yml
+    env_file: .env
+    health_check: scripts/health-check.sh
+    setup: scripts/setup.sh
