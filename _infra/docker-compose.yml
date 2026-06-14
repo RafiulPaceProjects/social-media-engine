@@ -1,0 +1,105 @@
+version: "3.8"
+
+# ─────────────────────────────────────────────────────
+# Haider Insurance Content Engine — Docker Compose
+# ─────────────────────────────────────────────────────
+# Services:
+#   n8n          — Workflow automation engine (core)
+#   telegram-bot — (optional) Python Telegram bot
+#   caddy        — (optional) Reverse proxy + auto-SSL
+# ─────────────────────────────────────────────────────
+
+services:
+  # ═══════════════════════════════════════════════════
+  # N8N — Workflow Automation Engine
+  # ═══════════════════════════════════════════════════
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: haider-n8n
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    volumes:
+      # Persistent storage for workflows, credentials, execution data
+      - n8n_data:/home/node/.n8n
+      # Mount workflow exports for version control
+      - ../_workflows:/home/node/.n8n/workflows:ro
+    environment:
+      # Core settings
+      - N8N_HOST=${N8N_HOST:-localhost}
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=${N8N_PROTOCOL:-http}
+      - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY}
+      - N8N_USER_MANAGEMENT_DISABLED=true
+      
+      # Timezone
+      - GENERIC_TIMEZONE=America/New_York
+      - TZ=America/New_York
+      
+      # Execution
+      - EXECUTIONS_DATA_PRUNE=true
+      - EXECUTIONS_DATA_MAX_AGE=168  # 7 days
+      - N8N_METRICS=false
+      
+      # External services (passed through from .env)
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY}
+      - AIRTABLE_API_KEY=${AIRTABLE_API_KEY}
+      
+      # Webhook URL (for Telegram bot + external triggers)
+      - WEBHOOK_URL=${WEBHOOK_URL:-http://localhost:5678}
+    
+    # Health check
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5678/healthz"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+  # ═══════════════════════════════════════════════════
+  # TELEGRAM BOT — (Optional) Python-based bot
+  # Only needed if NOT using n8n's native Telegram node
+  # ═══════════════════════════════════════════════════
+  # telegram-bot:
+  #   build:
+  #     context: ./bot
+  #     dockerfile: Dockerfile
+  #   container_name: haider-telegram-bot
+  #   restart: unless-stopped
+  #   environment:
+  #     - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+  #     - AIRTABLE_API_KEY=${AIRTABLE_API_KEY}
+  #     - AIRTABLE_BASE_ID=${AIRTABLE_BASE_ID}
+  #     - N8N_WEBHOOK_URL=${WEBHOOK_URL}/webhook/generate-content
+  #   depends_on:
+  #     n8n:
+  #       condition: service_healthy
+
+  # ═══════════════════════════════════════════════════
+  # CADDY — (Optional) Reverse proxy + auto-SSL
+  # Use when deploying to a VPS with a domain
+  # ═══════════════════════════════════════════════════
+  # caddy:
+  #   image: caddy:2-alpine
+  #   container_name: haider-caddy
+  #   restart: unless-stopped
+  #   ports:
+  #     - "80:80"
+  #     - "443:443"
+  #   volumes:
+  #     - ./Caddyfile:/etc/caddy/Caddyfile:ro
+  #     - caddy_data:/data
+  #   depends_on:
+  #     - n8n
+
+volumes:
+  n8n_data:
+    driver: local
+    name: haider_n8n_data
+  # caddy_data:
+  #   driver: local
+  #   name: haider_caddy_data
+
+networks:
+  default:
+    name: haider_network
